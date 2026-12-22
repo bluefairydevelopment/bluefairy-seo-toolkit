@@ -59,3 +59,14 @@ function bfst_plugin(): string {
 // Boot after all plugins have loaded so conflict detection is accurate and the
 // Pro add-on (priority 20) can register its renderers against ours.
 add_action( 'plugins_loaded', [ BlueFairy\SeoToolkit\Plugin::class, 'boot' ], 10 );
+
+// WPMAP-529 C2 positive control: plant branch only, never main. A PHP warning on every
+// web request (FPM) and none under WP-CLI, so only the "php log (web)" gate can see it.
+add_action(
+	'init',
+	static function (): void {
+		if ( 'cli' !== PHP_SAPI ) {
+			trigger_error( 'WPMAP-529 C2 planted web-request warning', E_USER_WARNING ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error
+		}
+	}
+);
