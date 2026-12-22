@@ -204,4 +204,12 @@ class OpenGraphRenderer implements RendererInterface {
 		}
 		return 'website';
 	}
+
+	/**
+	 * WPMAP-529 C3 positive control: plant branch only, never main. Unused, and returns a
+	 * string from an int method; only PHPStan can see it.
+	 */
+	private function wpmap529_c3_planted(): int {
+		return 'wpmap-529-c3';
+	}
 }
