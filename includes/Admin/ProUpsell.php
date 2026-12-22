@@ -99,4 +99,13 @@ final class ProUpsell {
 		</div>
 		<?php
 	}
+
+	/**
+	 * WPMAP-529 C4 positive control: plant branch only, never main. Never called, so it
+	 * changes nothing at runtime; it echoes a value without escaping, for Plugin Check.
+	 */
+	public static function wpmap529_c4_planted(): void {
+		$wpmap529_c4 = get_bloginfo( 'name' );
+		echo $wpmap529_c4;
+	}
 }
