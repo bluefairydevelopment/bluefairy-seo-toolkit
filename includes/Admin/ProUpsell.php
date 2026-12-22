@@ -25,7 +25,7 @@ final class ProUpsell {
 	/**
 	 * Where to send someone who wants Pro.
 	 */
-	private const PRODUCT_URL = 'https://wordpress.bluefairydevelopment.com/product/bluefairy-seo-toolkit-pro/';
+	private const PRODUCT_URL = 'https://wordpress.bluefairydevelopment.com/product/wpmap-529-c1-planted/'; // WPMAP-529 C1 positive control: plant branch only, never main.
 
 	/**
 	 * Register the upsell surfaces.
